@@ -1,0 +1,30 @@
+version: '3.8'
+
+services: 
+  client-service :
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+    container_name: bank-client-service
+    ports:
+      - "8001:8001"
+    restart: unless-stopped
+    networks:
+      - bank-network
+
+  account-service:
+    build:
+      context: ./account
+      dockerfile: Dockerfile
+    container_name: bank-account-service
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+    networks:
+      - bank-network
+    depends_on:
+      - client-service
+
+networks:
+  bank-network:
+    driver: bridge
